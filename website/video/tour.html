@@ -294,16 +294,26 @@ sup{font-size:.4em;vertical-align:1.05em;margin-left:.04em;font-weight:500;lette
 #lockup p{font-size:32px;max-width:1300px;margin:0 auto}
 #outro h3{font-size:58px}
 .ptag{max-width:640px}
+
+#brandmap h2{position:absolute;top:120px;left:0;right:0;text-align:center;font-size:72px;font-weight:750;letter-spacing:-.045em}
+.bm{position:absolute;top:270px;left:0;right:0;display:flex;justify-content:center;perspective:1800px}
+.bm-head{display:grid;grid-template-columns:520px 60px 640px 50px;font:500 18px 'Geist Mono';letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:0 28px 14px}
+.bm-row{display:grid;grid-template-columns:520px 60px 640px 50px;align-items:center;padding:16px 28px;margin-top:10px;border-radius:18px;background:linear-gradient(90deg,rgba(255,255,255,.03),rgba(40,60,140,.32));border:1px solid rgba(255,255,255,.1)}
+.bm-l{font-size:28px;color:var(--muted)}
+.bm-ar{font-style:normal;font-size:28px;color:var(--sky)}
+.bm-r{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:650;color:#fff;letter-spacing:-.015em}
+.bm-mk{width:40px;height:40px;flex-shrink:0}.bm-mk svg{width:100%;height:100%}
+.bm-ok{width:40px;height:40px;border-radius:50%;background:#0E9F6E;color:#fff;display:grid;place-items:center;font-size:22px}
 </style></head><body>
 
 <div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid"></div><div class="dust"></div></div>
 
 <!-- ============ HOOK: kinetic type on the beat ============ -->
 <section class="scene" id="hook" data-d="4.8" data-cut="hard">
-  <div class="kin slam sm" style="--dl:0s;--len:1.2s">Want a brand?</div>
-  <div class="kin slam" style="--dl:1.2s;--len:1.2s">First, a PIP.</div>
-  <div class="kin slam sm" style="--dl:2.4s;--len:1.2s">Then fees, every month.</div>
-  <div class="kin slam sm" style="--dl:3.6s;--len:1.2s"><em class="grad">Or build with BYLD.</em></div>
+  <div class="kin slam" style="--dl:0s;--len:1.2s">You're independent.</div>
+  <div class="kin slam sm" style="--dl:1.2s;--len:1.2s">No brand behind you.</div>
+  <div class="kin slam sm" style="--dl:2.4s;--len:1.2s">No loyalty. No revenue team.</div>
+  <div class="kin slam" style="--dl:3.6s;--len:1.2s"><em class="grad">Until now.</em></div>
 </section>
 
 <!-- ============ LOCKUP ============ -->
@@ -317,6 +327,15 @@ sup{font-size:.4em;vertical-align:1.05em;margin-left:.04em;font-weight:500;lette
 <section class="scene" id="platform" data-d="4.2" data-cam='{"rx":[30,4],"ry":[-8,0],"z":[-220,40],"y":[60,0]}'>
   <h2 class="rise" style="--dl:.05s">Twelve products. <span>One owner portal.</span></h2>
   <div class="stage"><div class="cam"><div class="gridp"></div></div></div>
+</section>
+
+<!-- ============ BRAND MAP: everything a brand gives you ============ -->
+<section class="scene" id="brandmap" data-d="6" data-cam='{"rx":[8,2],"z":[-120,20]}'>
+  <h2 class="rise" style="--dl:.05s">Everything a brand gives you. <span class="grad">Without becoming one.</span></h2>
+  <div class="bm"><div class="cam" style="display:block">
+    <div class="bm-head rise" style="--dl:.25s"><span>A brand gives you</span><span></span><span>BYLD gives you</span></div>
+    <div class="bm-row rise" style="--dl:0.50s"><span class="bm-l">Revenue management team</span><i class="bm-ar">→</i><span class="bm-r"><span class="bm-mk" data-mk="pc"></span>PriceCortex™ + your revenue manager</span><b class="bm-ok pop" style="--dl:0.80s">✓</b></div><div class="bm-row rise" style="--dl:0.95s"><span class="bm-l">OTA marketing</span><i class="bm-ar">→</i><span class="bm-r"><span class="bm-mk" data-mk="om"></span>OTAMarketing365™</span><b class="bm-ok pop" style="--dl:1.25s">✓</b></div><div class="bm-row rise" style="--dl:1.40s"><span class="bm-l">Booking engine &amp; website</span><i class="bm-ar">→</i><span class="bm-r"><span class="bm-mk" data-mk="wb"></span>Direct Booking Engine with AI concierge</span><b class="bm-ok pop" style="--dl:1.70s">✓</b></div><div class="bm-row rise" style="--dl:1.85s"><span class="bm-l">Loyalty program</span><i class="bm-ar">→</i><span class="bm-r"><span class="bm-mk" data-mk="gk"></span>GoldKey™ Rewards</span><b class="bm-ok pop" style="--dl:2.15s">✓</b></div><div class="bm-row rise" style="--dl:2.30s"><span class="bm-l">Property management system</span><i class="bm-ar">→</i><span class="bm-r"><span class="bm-mk" data-mk="pms"></span>BFIS™ PMS</span><b class="bm-ok pop" style="--dl:2.60s">✓</b></div><div class="bm-row rise" style="--dl:2.75s"><span class="bm-l">Performance reporting</span><i class="bm-ar">→</i><span class="bm-r"><span class="bm-mk" data-mk="fl"></span>FolioLens™</span><b class="bm-ok pop" style="--dl:3.05s">✓</b></div><div class="bm-row rise" style="--dl:3.20s"><span class="bm-l">Guest feedback</span><i class="bm-ar">→</i><span class="bm-r"><span class="bm-mk" data-mk="pp"></span>PulsePilot™</span><b class="bm-ok pop" style="--dl:3.50s">✓</b></div>
+  </div></div>
 </section>
 
 <!-- ============ PRODUCTS ============ -->
@@ -560,7 +579,7 @@ sup{font-size:.4em;vertical-align:1.05em;margin-left:.04em;font-weight:500;lette
     <div class="rise" style="--dl:.7s"><b class="grad">+<span data-num data-to="62" data-at=".7" data-dur="1.4">62</span>%</b><span class="l">year-over-year growth</span></div>
     <div class="rise" style="--dl:.85s"><b data-num data-to="60" data-at=".85" data-dur="1.4">60</b><span class="l">nights priced ahead</span></div>
   </div>
-  <h3 class="rise" style="--dl:1.8s">The full stack for independent hotels. <span class="grad">Built by franchise insiders.</span></h3>
+  <h3 class="rise" style="--dl:1.8s">Stay independent. <span class="grad">Compete like a brand.</span></h3>
   <div class="cta pop" style="--dl:2.4s"><span>Book a revenue review</span><em>buildfromideas.ai</em></div>
   <p class="tm fade" style="--dl:3s">BFIS™, PriceCortex™, CompMatrix™, FolioLens™, RevVitals™, OTARecon365™, OTAMarketing365™, GoldKey™, SalesLock™, AskRank™, PulsePilot™, Halo™ and Signal™ are trademarks of Buildd From Ideas.<br>Booking.com, Expedia, Agoda, Priceline, Trip.com, Google and WhatsApp are trademarks of their owners. Screens marked “Illustrative” use example data.</p>
 </section>
@@ -571,7 +590,8 @@ sup{font-size:.4em;vertical-align:1.05em;margin-left:.04em;font-weight:500;lette
 <script>
 (() => {
   const MARKS = {"pms": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"8\" y=\"13\" width=\"30\" height=\"9\" rx=\"4.5\" fill=\"#FFF\"/><rect x=\"22\" y=\"27.5\" width=\"34\" height=\"9\" rx=\"4.5\" fill=\"#4895EF\"/><rect x=\"8\" y=\"42\" width=\"21\" height=\"9\" rx=\"4.5\" fill=\"#FFF\"/><rect x=\"35\" y=\"42\" width=\"21\" height=\"9\" rx=\"4.5\" fill=\"#FFF\"/></svg>", "pc": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M8 50L22 35L32 42L47 24\" fill=\"none\" stroke=\"#FFF\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M38 13L57 9L53 28Z\" fill=\"#00F0B5\" stroke=\"#00F0B5\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg>", "cm": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#FFF\"/><circle cx=\"32\" cy=\"13\" r=\"5\" fill=\"#FFF\"/><circle cx=\"51\" cy=\"13\" r=\"5\" fill=\"#FFF\"/><circle cx=\"13\" cy=\"32\" r=\"5\" fill=\"#FFF\"/><circle cx=\"32\" cy=\"32\" r=\"9\" fill=\"#FF8A4C\"/><circle cx=\"51\" cy=\"32\" r=\"5\" fill=\"#FFF\"/><circle cx=\"13\" cy=\"51\" r=\"5\" fill=\"#FFF\"/><circle cx=\"32\" cy=\"51\" r=\"5\" fill=\"#FFF\"/><circle cx=\"51\" cy=\"51\" r=\"5\" fill=\"#FFF\"/></svg>", "fl": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><circle cx=\"27\" cy=\"27\" r=\"18\" fill=\"none\" stroke=\"#FFF\" stroke-width=\"6\"/><rect x=\"18.5\" y=\"29\" width=\"5\" height=\"9\" rx=\"1.5\" fill=\"#FFF\"/><rect x=\"25\" y=\"23\" width=\"5\" height=\"15\" rx=\"1.5\" fill=\"#FFF\"/><rect x=\"31.5\" y=\"18\" width=\"5\" height=\"20\" rx=\"1.5\" fill=\"#FFF\"/><path d=\"M41 41L55 55\" stroke=\"#A78BFA\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>", "rv": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M6 34H18M42 34H58\" fill=\"none\" stroke=\"#FFF\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M18 34L25 16L34 50L42 34\" fill=\"none\" stroke=\"#06D6A0\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "ota": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M32 11A21 21 0 1 1 13.8 21.5\" fill=\"none\" stroke=\"#FFF\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M18.6 13.2L19.6 26.4L8 21.3Z\" fill=\"#FFF\" stroke=\"#FFF\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"7.5\" fill=\"#FFBE0B\"/></svg>", "om": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M9 25H20L43 13V51L20 39H9Z\" fill=\"#FFF\" stroke=\"#FFF\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M17 39L21 53\" stroke=\"#FFF\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M50 26A7 7 0 0 1 50 38\" fill=\"none\" stroke=\"#A3E635\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M54 18A16 16 0 0 1 54 46\" fill=\"none\" stroke=\"#A3E635\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>", "gk": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><circle cx=\"19\" cy=\"32\" r=\"11\" fill=\"none\" stroke=\"#E8B4A8\" stroke-width=\"6\"/><path d=\"M30 32H56M47 32V42M55 32V39\" fill=\"none\" stroke=\"#FFF\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "sl": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M21 28V20A11 11 0 0 1 43 20V28\" fill=\"none\" stroke=\"#FFF\" stroke-width=\"6\" stroke-linecap=\"round\"/><rect x=\"11\" y=\"27\" width=\"42\" height=\"29\" rx=\"7\" fill=\"#FFF\"/><path d=\"M23 42L29.5 48L41 36\" fill=\"none\" stroke=\"#38BDF8\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "ar": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M16 9H48A8 8 0 0 1 56 17V38A8 8 0 0 1 48 46H27L16 55V46A8 8 0 0 1 8 38V17A8 8 0 0 1 16 9Z\" fill=\"none\" stroke=\"#FFF\" stroke-width=\"5\" stroke-linejoin=\"round\"/><rect x=\"18\" y=\"30\" width=\"6\" height=\"8\" rx=\"1.5\" fill=\"#FFF\"/><rect x=\"29\" y=\"24\" width=\"6\" height=\"14\" rx=\"1.5\" fill=\"#FFF\"/><rect x=\"40\" y=\"17\" width=\"6\" height=\"21\" rx=\"1.5\" fill=\"#7B88FF\"/></svg>", "pp": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"8.5\" y=\"8.5\" width=\"18\" height=\"18\" rx=\"4\" fill=\"none\" stroke=\"#FFF\" stroke-width=\"5\"/><rect x=\"14.5\" y=\"14.5\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"#FFF\"/><rect x=\"37.5\" y=\"8.5\" width=\"18\" height=\"18\" rx=\"4\" fill=\"none\" stroke=\"#FFF\" stroke-width=\"5\"/><rect x=\"43.5\" y=\"14.5\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"#FFF\"/><rect x=\"8.5\" y=\"37.5\" width=\"18\" height=\"18\" rx=\"4\" fill=\"none\" stroke=\"#FFF\" stroke-width=\"5\"/><rect x=\"14.5\" y=\"43.5\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"#FFF\"/><path d=\"M47 36L49.6 43.4L57.5 43.6L51.2 48.4L53.5 56L47 51.5L40.5 56L42.8 48.4L36.5 43.6L44.4 43.4Z\" fill=\"#EC4899\" stroke=\"#EC4899\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg>", "wb": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"8\" y=\"13\" width=\"48\" height=\"42\" rx=\"7\" fill=\"none\" stroke=\"#FFF\" stroke-width=\"5\"/><path d=\"M22 7V17M42 7V17\" stroke=\"#FFF\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M22 35L29 42L43 28\" fill=\"none\" stroke=\"#2DD4BF\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"};
-  const TC = 1.2;                       // product title card length (two beats)
+  const TC = 1.2;
+  document.querySelectorAll('[data-mk]').forEach(el => { el.innerHTML = MARKS[el.dataset.mk] || ''; });                       // product title card length (two beats)
   const scenes = [...document.querySelectorAll('.scene')];
   let t0 = 0;
   const S = scenes.map(el => { const d = parseFloat(el.dataset.d); const s = t0; t0 += d; el.style.setProperty('--s', s); return { el, s, d, cam: el.dataset.cam ? JSON.parse(el.dataset.cam) : null, prod: el.classList.contains('prod') }; });
