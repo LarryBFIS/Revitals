@@ -12,6 +12,8 @@ No framework, no npm install, nothing to break.
 | `og.js` | Renders the 1200×630 social share images into `public/og/`. |
 | `interactive.py` | Hero product demo, franchise fee calculator, pricing simulator, scroll story, video blocks. |
 | `video/` | The product tour: `tour.html` (scenes; each product's name, status and animation), `soundtrack.py` (original music, synthesized with numpy) and `render.js` (renders 1080p MP4 and WebM with audio into `public/video/`). |
+| `static/keycircle/` | KeyCircle live app: admin page and the form the QR code opens. Copied to `public/keycircle/`. See `keycircle-backend/README.md`. |
+| `keycircle-backend/` | KeyCircle database schema (Supabase) and the QR image function. |
 | `public/` | **Generated output. Deployed as-is. Don't edit by hand.** |
 | `vercel.json` | Clean URLs, redirects, caching and security headers. |
 

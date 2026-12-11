@@ -671,7 +671,7 @@ def copy_static():
                 continue
             shutil.rmtree(child) if child.is_dir() else child.unlink()
     OUT.mkdir(exist_ok=True)
-    for sub in ["css", "js", "img"]:
+    for sub in ["css", "js", "img", "keycircle"]:  # keycircle/: live form and admin app (static, talks to Supabase)
         shutil.copytree(STATIC / sub, OUT / sub, dirs_exist_ok=True)
     for f in (STATIC / "root").iterdir():
         shutil.copy(f, OUT / f.name)
