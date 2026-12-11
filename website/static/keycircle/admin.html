@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KeyCircle Admin | BYLD</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080B1F;--panel:#11163A;--panel2:#171D48;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);
+  --ink:#F2F4FB;--ink2:#C9CFE3;--muted:#8F97B8;--sky:#5CC0FF;--mint:#3DDC97;--amber:#F5B544;--rose:#FF6B81;
+  --plat:#D9E2F2;--gold:#F5C76A;--silver:#AEB8CC;--emerg:#7FD1B9;--mono:'Geist Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink2);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--sky)}
+.hide{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:10;background:rgba(8,11,31,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}
+.brand svg{height:20px;width:auto}
+.brand span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-left:1px solid var(--line2);padding-left:10px}
+.sp{flex:1}
+.who{font-size:13px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line2);background:transparent;color:var(--ink);border-radius:10px;padding:9px 14px;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--sky)}
+.btn.pri{background:var(--sky);border-color:var(--sky);color:#06122A}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn.danger{color:var(--rose);border-color:rgba(255,107,129,.4)}
+.btn:disabled{opacity:.55;cursor:wait}
+input,select,textarea{width:100%;background:#0B1030;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:15px;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--sky);border-color:transparent}
+label{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 4px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+h1{font-size:26px;color:var(--ink);font-weight:600;letter-spacing:-.02em}
+h2{font-size:19px;color:var(--ink);font-weight:600}
+.msg{font-size:13.5px;margin-top:10px;min-height:1.2em}
+.msg.bad{color:var(--rose)}.msg.ok{color:var(--mint)}
+/* auth */
+.auth{max-width:400px;margin:80px auto;padding:0 20px}
+.auth h1{margin:8px 0 6px}
+.auth p{color:var(--muted);font-size:14px}
+.auth .btn{width:100%;margin-top:16px;padding:12px}
+.link{background:none;border:0;color:var(--sky);cursor:pointer;padding:0;font-size:13.5px;margin-top:14px}
+/* app */
+.head{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:28px 0 18px}
+.head select{width:auto;min-width:220px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi small{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.kpi b{display:block;font-size:24px;color:var(--ink);font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tools input{flex:1;min-width:180px}
+.tools select{width:auto}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start;padding-bottom:60px}
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px;cursor:pointer}
+.row:hover{border-color:var(--line2)}
+.row[aria-current="true"]{border-color:var(--sky);background:var(--panel2)}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:13px;color:#0B0F28;background:var(--silver)}
+.row b{display:block;color:var(--ink);font-weight:600;font-size:14.5px}
+.row small{color:var(--muted);font-size:12.5px}
+.st{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.st.done{color:var(--mint)}.st.wait{color:var(--amber)}
+.tier{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.t-Platinum{color:var(--plat)}.t-Gold{color:var(--gold)}.t-Silver{color:var(--silver)}.t-Emerging{color:var(--emerg)}
+.empty{color:var(--muted);text-align:center;padding:40px 10px;border:1px dashed var(--line2);border-radius:14px}
+.detail{position:sticky;top:76px}
+.dh{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.dh .av{width:52px;height:52px;font-size:17px}
+.dh h2{font-size:20px}
+.dh p{color:var(--muted);font-size:13.5px}
+.sect{margin-top:18px}
+.sect h3{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);font-weight:500;margin-bottom:8px}
+dl{display:grid;grid-template-columns:140px 1fr;gap:6px 12px;font-size:14px}
+dt{color:var(--muted)}dd{color:var(--ink2);word-break:break-word}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12.5px;border:1px solid var(--line2);border-radius:999px;padding:3px 10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+/* email preview */
+.mail{background:#F6F4EF;color:#2A2A33;border-radius:12px;overflow:hidden;margin-top:10px}
+.mail .meta{background:#ECE9E1;padding:10px 14px;font-size:12.5px;color:#55556A;border-bottom:1px solid #DDD8CC}
+.mail .meta b{color:#2A2A33}
+.mail .body{padding:16px 18px;font-size:14px}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+.team{display:grid;gap:6px;margin-top:8px}
+.team div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;background:#0B1030;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.detail{position:static}.kpis{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.two,.three{grid-template-columns:1fr}dl{grid-template-columns:1fr}.who{display:none}.brand span{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/" aria-label="BYLD home"><svg viewBox="0 -24 394 124" role="img" aria-label="BYLD"><g fill="#FFFFFF" fill-rule="evenodd"><path d="M0 0H48A30 30 0 0 1 72.16 47.78A30 30 0 0 1 52 100H0Z M20 20V40H48A10 10 0 0 0 48 20Z M20 60V80H52A10 10 0 0 0 52 60Z"/><path transform="translate(98 0)" d="M6.68 0H29.94L58 47.26V100H38V52.74Z"/><path transform="translate(210 0)" d="M0 0H20V80H72V100H0Z"/><path transform="translate(298 0)" d="M0 0H45A50 50 0 0 1 45 100H0Z M20 20V80H45A30 30 0 0 0 45 20Z"/></g><path fill="#5CC0FF" transform="translate(98 0)" d="M42 41.33L76 -4L66.4 -11.2L103.2 -23.6L101.6 15.2L92 8L58 53.33Z"/></svg><span>KeyCircle admin</span></a>
+  <div class="sp"></div>
+  <span class="who" id="who"></span>
+  <button class="btn sm hide" id="signout" type="button">Sign out</button>
+</div></header>
+
+<!-- Sign in -->
+<section class="auth hide" id="auth">
+  <div class="k">KeyCircle</div>
+  <h1 id="authH">Sign in</h1>
+  <p id="authP">Manage your hotel's key accounts.</p>
+  <form id="authForm" novalidate>
+    <label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email" required>
+    <label for="aPass">Password</label><input id="aPass" type="password" autocomplete="current-password" required minlength="8">
+    <button class="btn pri" type="submit" id="aBtn">Sign in</button>
+  </form>
+  <p class="msg" id="aMsg" role="alert"></p>
+  <button class="link" type="button" id="aToggle">New here? Create an account</button>
+</section>
+
+<!-- Signed in, no hotel -->
+<section class="auth hide" id="nohotel">
+  <div class="k">KeyCircle</div>
+  <h1>Almost there</h1>
+  <p>Your account isn't linked to a hotel yet. Ask your BYLD contact to add <b id="nhEmail"></b> to your hotel, then reload this page.</p>
+  <button class="btn" type="button" onclick="location.reload()">Reload</button>
+</section>
+
+<!-- App -->
+<main class="wrap hide" id="app">
+  <div class="head">
+    <div><div class="k">Key accounts</div><h1 id="hotelName">Your hotel</h1></div>
+    <select id="hotelSel" aria-label="Choose hotel" class="hide"></select>
+    <div class="sp"></div>
+    <button class="btn" type="button" id="settingsBtn">Hotel settings</button>
+    <button class="btn pri" type="button" id="addBtn">+ Add key account</button>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><small>Key accounts</small><b id="kTotal">0</b></div>
+    <div class="kpi"><small>Profiles completed</small><b id="kDone">0</b></div>
+    <div class="kpi"><small>Waiting to reply</small><b id="kWait">0</b></div>
+    <div class="kpi"><small>Business · 12 months</small><b id="kRev">$0</b></div>
+  </div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search name, company or email" aria-label="Search">
+    <select id="fStatus" aria-label="Filter by status"><option value="">All</option><option value="completed">Profile completed</option><option value="invited">Waiting to reply</option></select>
+  </div>
+  <div class="grid">
+    <div class="list" id="list"></div>
+    <div class="detail"><div class="card" id="panel"></div></div>
+  </div>
+</main>
+
+<script src="supabase-2.86.0.js"></script>
+<script src="config.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = KC.esc;
+  var db = KC.client();
+  var user = null, hotels = [], hotel = null, contacts = [], sel = null, signup = false;
+
+  function tierOf(c) { var r = Number(c.revenue_12m || 0); if (!c.revenue_12m) return ""; return r >= 150000 ? "Platinum" : r >= 50000 ? "Gold" : r >= 15000 ? "Silver" : "Emerging"; }
+  var TCOL = { Platinum: "var(--plat)", Gold: "var(--gold)", Silver: "var(--silver)", Emerging: "var(--emerg)" };
+  function money(n) { return "$" + Math.round(Number(n || 0)).toLocaleString("en-US"); }
+  function initials(c) { return ((c.first_name || "")[0] || "") + ((c.last_name || "")[0] || ""); }
+  function fmtDate(v) { var p = /^(\d{2})-(\d{2})$/.exec(v || ""); return p ? KC.MONTHS[+p[1] - 1] + " " + (+p[2]) : (v || ""); }
+  function screen(id) { ["auth", "nohotel", "app"].forEach(function (s) { $(s).classList.toggle("hide", s !== id); }); }
+
+  // ---------- auth
+  $("aToggle").addEventListener("click", function () {
+    signup = !signup;
+    $("authH").textContent = signup ? "Create your account" : "Sign in";
+    $("authP").textContent = signup ? "Use your work email. We'll send a link to confirm it." : "Manage your hotel's key accounts.";
+    $("aBtn").textContent = signup ? "Create account" : "Sign in";
+    $("aToggle").textContent = signup ? "Already have an account? Sign in" : "New here? Create an account";
+    $("aPass").autocomplete = signup ? "new-password" : "current-password";
+    $("aMsg").textContent = "";
+  });
+  $("authForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = $("aEmail").value.trim(), pw = $("aPass").value, m = $("aMsg");
+    m.className = "msg"; m.textContent = "";
+    if (!email || pw.length < 8) { m.className = "msg bad"; m.textContent = "Enter your email and a password of at least 8 characters."; return; }
+    $("aBtn").disabled = true;
+    var p = signup
+      ? db.auth.signUp({ email: email, password: pw, options: { emailRedirectTo: location.origin + "/keycircle/admin" } })
+      : db.auth.signInWithPassword({ email: email, password: pw });
+    p.then(function (r) {
+      $("aBtn").disabled = false;
+      if (r.error) { m.className = "msg bad"; m.textContent = r.error.message; return; }
+      if (signup && !r.data.session) { m.className = "msg ok"; m.textContent = "Check your inbox for a confirmation link, then sign in here."; }
+    });
+  });
+  $("signout").addEventListener("click", function () { db.auth.signOut().then(function () { location.reload(); }); });
+
+  db.auth.getSession().then(function (r) { if (r.data.session) start(r.data.session.user); else screen("auth"); });
+  db.auth.onAuthStateChange(function (ev, session) { if (ev === "SIGNED_IN" && session && (!user || user.id !== session.user.id)) start(session.user); });
+
+  function start(u) {
+    user = u;
+    $("who").textContent = u.email; $("signout").classList.remove("hide");
+    db.rpc("kc_claim_invites").then(function () { return db.from("kc_hotels").select("*").order("name"); }).then(function (r) {
+      hotels = (r && r.data) || [];
+      if (!hotels.length) { $("nhEmail").textContent = u.email; screen("nohotel"); return; }
+      var hs = $("hotelSel"); hs.innerHTML = "";
+      hotels.forEach(function (h) { var o = document.createElement("option"); o.value = h.id; o.textContent = h.name; hs.appendChild(o); });
+      hs.classList.toggle("hide", hotels.length < 2);
+      var last = null; try { last = localStorage.getItem("kc-hotel"); } catch (e) {}
+      pickHotel(hotels.filter(function (h) { return h.id === last; })[0] || hotels[0]);
+      screen("app");
+    });
+  }
+  $("hotelSel").addEventListener("change", function () { pickHotel(hotels.filter(function (h) { return h.id === $("hotelSel").value; })[0]); });
+
+  function pickHotel(h) {
+    hotel = h; sel = null; $("hotelSel").value = h.id; $("hotelName").textContent = h.name;
+    try { localStorage.setItem("kc-hotel", h.id); } catch (e) {}
+    load();
+  }
+  function load(keep) {
+    return db.from("kc_contacts").select("*").eq("hotel_id", hotel.id).order("created_at", { ascending: false }).then(function (r) {
+      contacts = r.data || [];
+      renderList();
+      if (keep && sel) { var c = byId(sel); if (c) return showContact(c); }
+      if (!sel) blank();
+    });
+  }
+  function byId(id) { return contacts.filter(function (c) { return c.id === id; })[0]; }
+
+  // ---------- list
+  $("q").addEventListener("input", renderList); $("fStatus").addEventListener("change", renderList);
+  function renderList() {
+    var done = contacts.filter(function (c) { return c.status === "completed"; }).length;
+    $("kTotal").textContent = contacts.length; $("kDone").textContent = done; $("kWait").textContent = contacts.length - done;
+    $("kRev").textContent = money(contacts.reduce(function (a, c) { return a + Number(c.revenue_12m || 0); }, 0));
+    var q = $("q").value.trim().toLowerCase(), f = $("fStatus").value;
+    var rows = contacts.filter(function (c) {
+      if (f && c.status !== f) return false;
+      if (!q) return true;
+      return [c.first_name, c.last_name, c.company, c.email].join(" ").toLowerCase().indexOf(q) > -1;
+    });
+    if (!contacts.length) { $("list").innerHTML = '<div class="empty">No key accounts yet.<br>Add the first person who chose your hotel for their company.</div>'; return; }
+    if (!rows.length) { $("list").innerHTML = '<div class="empty">No one matches.</div>'; return; }
+    $("list").innerHTML = rows.map(function (c) {
+      var t = tierOf(c);
+      return '<button class="row" type="button" data-id="' + c.id + '" aria-current="' + (c.id === sel) + '">' +
+        '<div class="av" style="background:' + (TCOL[t] || "var(--silver)") + '">' + esc(initials(c)) + '</div>' +
+        '<div><b>' + esc(c.first_name + " " + (c.last_name || "")) + '</b><small>' + esc([c.title, c.company].filter(Boolean).join(" · ") || c.email || "") + '</small>' +
+        (t ? ' <span class="tier t-' + t + '">· ' + t + '</span>' : "") + '</div>' +
+        '<span class="st ' + (c.status === "completed" ? "done" : "wait") + '">' + (c.status === "completed" ? "Completed" : "Waiting") + '</span></button>';
+    }).join("");
+    [].forEach.call(document.querySelectorAll("#list .row"), function (b) {
+      b.addEventListener("click", function () { sel = b.dataset.id; renderList(); showContact(byId(sel)); if (innerWidth < 900) $("panel").scrollIntoView({ behavior: "smooth" }); });
+    });
+  }
+
+  function blank() {
+    $("panel").innerHTML = '<div class="k">Getting started</div><h2 style="margin:6px 0 10px">How KeyCircle works</h2>' +
+      '<dl><dt>1. Add</dt><dd>Add the person who chose your hotel for their company: name, email and company.</dd>' +
+      '<dt>2. Send</dt><dd>Copy the ready-made thank-you email with their personal QR code into your own email and send it.</dd>' +
+      '<dt>3. They reply</dt><dd>They scan the code and fill in a one-minute form. Their details appear here.</dd>' +
+      '<dt>4. Thank them</dt><dd>Use what they shared, and the business they bring, to thank them at the right moments.</dd></dl>';
+  }
+
+  // ---------- add
+  $("addBtn").addEventListener("click", function () {
+    sel = null; renderList();
+    $("panel").innerHTML = '<div class="k">New key account</div><h2 style="margin:6px 0 4px">Who chose your hotel?</h2>' +
+      '<p class="note">The person who decides which hotel their company uses: a travel manager, executive assistant, procurement lead or event planner.</p>' +
+      '<form id="addForm" novalidate><div class="two"><div><label for="nFirst">First name *</label><input id="nFirst" maxlength="80" required></div><div><label for="nLast">Last name</label><input id="nLast" maxlength="80"></div></div>' +
+      '<label for="nEmail">Email *</label><input id="nEmail" type="email" maxlength="200" required>' +
+      '<div class="two"><div><label for="nCo">Company</label><input id="nCo" maxlength="160"></div><div><label for="nTitle">Job title</label><input id="nTitle" maxlength="160"></div></div>' +
+      '<label for="nAcc">Linked accounts <span style="color:var(--muted)">(optional: company profile or rate codes in your PMS)</span></label><input id="nAcc" maxlength="400" placeholder="e.g. NWL-LNR, GRP-NWL-Q2">' +
+      '<div class="acts"><button class="btn pri" type="submit" id="nSave">Save and write the email</button><button class="btn" type="button" id="nCancel">Cancel</button></div><p class="msg" id="nMsg" role="alert"></p></form>';
+    $("nFirst").focus();
+    $("nCancel").addEventListener("click", blank);
+    $("addForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var m = $("nMsg"), first = $("nFirst").value.trim(), email = $("nEmail").value.trim();
+      if (!first || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { m.className = "msg bad"; m.textContent = "Add at least a first name and a valid email."; return; }
+      $("nSave").disabled = true;
+      db.from("kc_contacts").insert({
+        hotel_id: hotel.id, first_name: first, last_name: $("nLast").value.trim() || null, email: email,
+        company: $("nCo").value.trim() || null, title: $("nTitle").value.trim() || null, linked_accounts: $("nAcc").value.trim() || null
+      }).select().single().then(function (r) {
+        $("nSave").disabled = false;
+        if (r.error) { m.className = "msg bad"; m.textContent = r.error.message; return; }
+        contacts.unshift(r.data); sel = r.data.id; renderList(); showContact(r.data, true);
+      });
+    });
+  });
+
+  // ---------- contact
+  function showContact(c, openEmail) {
+    var t = tierOf(c);
+    var row = function (k, v) { return v ? '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>' : ""; };
+    var personal = row("Mobile", c.mobile) + row("Birthday", fmtDate(c.birthday)) + row("Anniversary", fmtDate(c.anniversary)) +
+      row("Partner", c.partner_name) + row("Children", c.children) + row("Favourite team", c.favourite_team) + row("Favourites", c.favourites) +
+      row("Dietary", c.dietary) + row("Likes to be thanked with", c.thank_pref) + row("Company gift limit", c.gift_limit) + row("Send gifts to", c.address) +
+      row("Event invitations", c.marketing_opt_in ? "Yes, opted in" : "") + row("Consent given", c.consent_at ? new Date(c.consent_at).toLocaleDateString() : "");
+    $("panel").innerHTML =
+      '<div class="dh"><div class="av" style="background:' + (TCOL[t] || "var(--silver)") + '">' + esc(initials(c)) + '</div><div><h2>' + esc(c.first_name + " " + (c.last_name || "")) +
+      '</h2><p>' + esc([c.title, c.company].filter(Boolean).join(" · ")) + '</p><p>' + esc(c.email || "") + '</p></div></div>' +
+      '<span class="st ' + (c.status === "completed" ? "done" : "wait") + '">' + (c.status === "completed" ? "Profile completed " + (c.completed_at ? new Date(c.completed_at).toLocaleDateString() : "") : "Waiting to reply · added " + new Date(c.invited_at).toLocaleDateString()) + '</span>' +
+      (t ? ' <span class="tier t-' + t + '" style="margin-left:8px">' + t + '</span>' : "") +
+      '<div class="acts"><button class="btn pri" type="button" id="cEmail">' + (c.status === "completed" ? "Write email again" : "Write the thank-you email") + '</button><button class="btn" type="button" id="cLink">Copy form link</button></div>' +
+      '<div id="emailBox"></div>' +
+      '<div class="sect"><h3>What they enjoy</h3>' + ((c.interests || []).length ? '<div class="tags">' + c.interests.map(function (i) { return '<span>' + esc(i) + '</span>'; }).join("") + '</div>' : '<p class="note" style="margin:0">' + (c.status === "completed" ? "Nothing shared." : "Appears once they fill in the form.") + '</p>') + '</div>' +
+      (personal ? '<div class="sect"><h3>What they shared</h3><dl>' + personal + '</dl></div>' : "") +
+      '<div class="sect"><h3>Business they bring</h3><form id="bizForm" novalidate><div class="three">' +
+      '<div><label for="bRev">Revenue, last 12 months ($)</label><input id="bRev" inputmode="decimal" value="' + esc(c.revenue_12m == null ? "" : c.revenue_12m) + '"></div>' +
+      '<div><label for="bRn">Room nights, 12 months</label><input id="bRn" inputmode="numeric" value="' + esc(c.room_nights_12m == null ? "" : c.room_nights_12m) + '"></div>' +
+      '<div><label for="bTier">Tier</label><input id="bTier" readonly value="' + esc(t || "Add revenue") + '"></div></div>' +
+      '<label for="bAcc">Linked accounts</label><input id="bAcc" maxlength="400" value="' + esc(c.linked_accounts || "") + '">' +
+      '<label for="bNotes">Notes and gestures given</label><textarea id="bNotes" rows="3" maxlength="2000">' + esc(c.notes || "") + '</textarea>' +
+      '<p class="note">Tiers: Platinum $150K+, Gold $50K–150K, Silver $15K–50K, Emerging under $15K.</p>' +
+      '<div class="acts"><button class="btn" type="submit" id="bSave">Save</button><span class="msg" id="bMsg"></span></div></form></div>' +
+      '<div class="sect"><button class="btn danger sm" type="button" id="cDel">Delete this person</button></div>';
+    $("cEmail").addEventListener("click", function () { writeEmail(c); });
+    $("cLink").addEventListener("click", function () { copyText(KC.joinBase + c.token, $("cLink"), "Link copied"); });
+    $("bizForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var rev = $("bRev").value.replace(/[$,\s]/g, ""), rn = $("bRn").value.replace(/[,\s]/g, ""), m = $("bMsg");
+      if ((rev && !/^\d+(\.\d{1,2})?$/.test(rev)) || (rn && !/^\d+$/.test(rn))) { m.className = "msg bad"; m.textContent = "Use numbers only."; return; }
+      $("bSave").disabled = true;
+      db.from("kc_contacts").update({ revenue_12m: rev ? Number(rev) : null, room_nights_12m: rn ? Number(rn) : null, linked_accounts: $("bAcc").value.trim() || null, notes: $("bNotes").value.trim() || null })
+        .eq("id", c.id).select().single().then(function (r) {
+          $("bSave").disabled = false;
+          if (r.error) { m.className = "msg bad"; m.textContent = r.error.message; return; }
+          contacts = contacts.map(function (x) { return x.id === c.id ? r.data : x; });
+          renderList(); showContact(r.data); var mm = $("bMsg"); mm.className = "msg ok"; mm.textContent = "Saved";
+        });
+    });
+    $("cDel").addEventListener("click", function () {
+      if (!confirm("Delete " + c.first_name + " and everything they shared? This can't be undone.")) return;
+      db.from("kc_contacts").delete().eq("id", c.id).then(function (r) {
+        if (r.error) { alert(r.error.message); return; }
+        contacts = contacts.filter(function (x) { return x.id !== c.id; }); sel = null; renderList(); blank();
+      });
+    });
+    if (openEmail) writeEmail(c);
+  }
+
+  // ---------- email
+  var OCC = {
+    won: { s: function (c) { return "Thank you for choosing us" + (c.company ? " for " + c.company : ""); },
+      p: function (c) { return "I wanted to write personally to thank you for choosing " + hotel.name + (c.company ? " as the hotel for " + c.company : "") + ". We know a decision like this is yours to make, and that you had other options. We don't take your trust lightly."; } },
+    renew: { s: function (c) { return "Thank you for another year with us"; },
+      p: function (c) { return (c.company ? "As " + c.company + " begins another year with us, " : "As we begin another year together, ") + "I wanted to thank you personally. Your continued confidence in our team means a great deal to every one of us here."; } },
+    group: { s: function (c) { return "Thank you for bringing your team to us"; },
+      p: function (c) { return "Thank you for trusting us with your team's upcoming stay. Bringing a group together takes real effort, and we're honoured you chose " + hotel.name + " to host them."; } }
+  };
+  function emailParts(c, occ) {
+    var o = OCC[occ], link = KC.joinBase + c.token, qr = KC.qrBase + c.token;
+    var gm = hotel.gm_name || "", gt = (hotel.gm_title || "General Manager") + ", " + hotel.name;
+    var p2 = "Every guest you send our way will be looked after as if they were our own.";
+    var ask = "Please give us an opportunity to thank you the way you deserve.";
+    var html = '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#2A2A33;max-width:560px">' +
+      '<p>Dear ' + esc(c.first_name) + ',</p><p>' + esc(o.p(c)) + ' ' + esc(p2) + '</p>' +
+      '<table role="presentation" cellpadding="0" cellspacing="0" style="border:1px solid #E4DFD3;border-radius:12px;margin:18px 0;background:#ffffff"><tr>' +
+      '<td style="padding:14px"><img src="' + qr + '" width="140" height="140" alt="QR code"></td>' +
+      '<td style="padding:14px 18px 14px 4px;vertical-align:middle"><p style="margin:0 0 6px;font-family:Georgia,serif;font-style:italic;font-size:19px;color:#1B2350">' + esc(ask) + '</p>' +
+      '<p style="margin:0 0 10px;font-size:13px;color:#6A6A7A">Scan with your phone camera, or use the button. It takes about a minute, and you choose what to share.</p>' +
+      '<a href="' + link + '" style="display:inline-block;background:#1B2350;color:#ffffff;text-decoration:none;padding:10px 16px;border-radius:8px;font-size:14px;font-weight:bold">Share a few details</a></td></tr></table>' +
+      '<p>If there is ever anything we can do for you or your team, please reach out to me directly.</p>' +
+      '<p>' + (gm ? esc(gm) + '<br>' : '') + esc(gt) + (hotel.gm_phone ? '<br>' + esc(hotel.gm_phone) : '') + '</p></div>';
+    var text = "Dear " + c.first_name + ",\n\n" + o.p(c) + " " + p2 + "\n\n" + ask + "\nIt takes about a minute, and you choose what to share:\n" + link +
+      "\n\nIf there is ever anything we can do for you or your team, please reach out to me directly.\n\n" + (gm ? gm + "\n" : "") + gt + (hotel.gm_phone ? "\n" + hotel.gm_phone : "");
+    return { subject: o.s(c), html: html, text: text };
+  }
+  function writeEmail(c) {
+    var box = $("emailBox");
+    box.innerHTML = '<div class="sect"><h3>Thank-you email</h3><div class="two"><div><label for="eOcc">Occasion</label><select id="eOcc"><option value="won">New account won</option><option value="renew">Contract renewed</option><option value="group">Large group booked</option></select></div>' +
+      '<div><label>&nbsp;</label><p class="note" style="margin:6px 0 0">' + (hotel.gm_name ? "Signed by " + esc(hotel.gm_name) : 'Add the GM\'s name in <a href="#" id="toSettings">Hotel settings</a>.') + '</p></div></div>' +
+      '<div class="mail"><div class="meta"><b>To:</b> <span id="eTo"></span><br><b>Subject:</b> <span id="eSubj"></span></div><div class="body" id="eBody"></div></div>' +
+      '<div class="acts"><button class="btn pri" type="button" id="eCopy">Copy email</button><a class="btn" id="eMailto">Open in email app</a><button class="btn" type="button" id="eQr">Download QR code</button></div>' +
+      '<p class="note"><b>Best:</b> "Copy email", then paste into a new message in Outlook or Gmail, so the QR code and button come through. "Open in email app" sends a plain-text version with the link.</p></div>';
+    var tsl = $("toSettings"); if (tsl) tsl.addEventListener("click", function (e) { e.preventDefault(); settings(); });
+    function render() {
+      var p = emailParts(c, $("eOcc").value);
+      $("eTo").textContent = (c.first_name + " " + (c.last_name || "")).trim() + (c.email ? " <" + c.email + ">" : "");
+      $("eSubj").textContent = p.subject; $("eBody").innerHTML = p.html;
+      $("eMailto").href = "mailto:" + encodeURIComponent(c.email || "") + "?subject=" + encodeURIComponent(p.subject) + "&body=" + encodeURIComponent(p.text);
+      return p;
+    }
+    $("eOcc").addEventListener("change", render); render();
+    $("eCopy").addEventListener("click", function () {
+      var p = render(), b = $("eCopy");
+      var done = function () { b.textContent = "Copied ✓ Now paste into a new email"; setTimeout(function () { b.textContent = "Copy email"; }, 4000); };
+      if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+        navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([p.html], { type: "text/html" }), "text/plain": new Blob([p.text], { type: "text/plain" }) })]).then(done, function () { legacyCopy($("eBody")) && done(); });
+      } else if (legacyCopy($("eBody"))) done();
+    });
+    $("eQr").addEventListener("click", function () {
+      fetch(KC.qrBase + c.token).then(function (r) { return r.blob(); }).then(function (b) {
+        var a = document.createElement("a"); a.href = URL.createObjectURL(b);
+        a.download = "KeyCircle-QR-" + (c.first_name + "-" + (c.last_name || "")).replace(/[^A-Za-z0-9-]+/g, "") + ".png";
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      }, function () { alert("Couldn't download the QR code. Please try again."); });
+    });
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  function legacyCopy(el) {
+    try { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); var ok = document.execCommand("copy"); s.removeAllRanges(); return ok; } catch (e) { return false; }
+  }
+  function copyText(t, btn, label) {
+    var orig = btn.textContent;
+    var ok = function () { btn.textContent = label; setTimeout(function () { btn.textContent = orig; }, 2500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () { prompt("Copy this link:", t); });
+    else prompt("Copy this link:", t);
+  }
+
+  // ---------- settings
+  $("settingsBtn").addEventListener("click", settings);
+  function settings() {
+    sel = null; renderList();
+    $("panel").innerHTML = '<div class="k">Hotel settings</div><h2 style="margin:6px 0 4px">' + esc(hotel.name) + '</h2>' +
+      '<form id="sForm" novalidate><p class="note">Used to sign the thank-you email.</p>' +
+      '<label for="sGm">GM name</label><input id="sGm" maxlength="120" value="' + esc(hotel.gm_name || "") + '">' +
+      '<div class="two"><div><label for="sTitle">Title</label><input id="sTitle" maxlength="120" value="' + esc(hotel.gm_title || "General Manager") + '"></div>' +
+      '<div><label for="sPhone">Direct phone</label><input id="sPhone" maxlength="40" value="' + esc(hotel.gm_phone || "") + '"></div></div>' +
+      '<div class="acts"><button class="btn pri" type="submit" id="sSave">Save</button><span class="msg" id="sMsg"></span></div></form>' +
+      '<div class="sect"><h3>Team</h3><p class="note" style="margin-top:0">People who can manage this hotel\'s key accounts. Add a work email; they create an account here with it and get access once they confirm it.</p>' +
+      '<div class="team" id="team"></div><form id="iForm" novalidate class="acts" style="flex-wrap:nowrap"><input id="iEmail" type="email" placeholder="name@yourhotel.com" aria-label="Team member email"><button class="btn" type="submit">Add</button></form><p class="msg" id="iMsg"></p></div>';
+    $("sForm").addEventListener("submit", function (e) {
+      e.preventDefault(); $("sSave").disabled = true;
+      db.from("kc_hotels").update({ gm_name: $("sGm").value.trim() || null, gm_title: $("sTitle").value.trim() || "General Manager", gm_phone: $("sPhone").value.trim() || null })
+        .eq("id", hotel.id).select().single().then(function (r) {
+          $("sSave").disabled = false; var m = $("sMsg");
+          if (r.error) { m.className = "msg bad"; m.textContent = r.error.message; return; }
+          hotel = r.data; hotels = hotels.map(function (h) { return h.id === hotel.id ? hotel : h; }); m.className = "msg ok"; m.textContent = "Saved";
+        });
+    });
+    loadTeam();
+    $("iForm").addEventListener("submit", function (e) {
+      e.preventDefault(); var em = $("iEmail").value.trim().toLowerCase(), m = $("iMsg");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { m.className = "msg bad"; m.textContent = "Enter a valid email."; return; }
+      db.from("kc_member_invites").insert({ email: em, hotel_id: hotel.id }).then(function (r) {
+        if (r.error) { m.className = "msg bad"; m.textContent = r.error.code === "23505" ? "Already added." : r.error.message; return; }
+        $("iEmail").value = ""; m.className = "msg ok"; m.textContent = "Added. Ask them to create an account at this page with that email."; loadTeam();
+      });
+    });
+  }
+  function loadTeam() {
+    db.from("kc_member_invites").select("email").eq("hotel_id", hotel.id).order("email").then(function (r) {
+      var list = r.data || [];
+      $("team").innerHTML = list.length ? list.map(function (i) { return '<div><span>' + esc(i.email) + '</span>' + (i.email === (user.email || "").toLowerCase() ? '<span class="note" style="margin:0">You</span>' : '<button class="btn sm danger" type="button" data-e="' + esc(i.email) + '">Remove</button>'); }).join("") : '<p class="note">No one listed yet.</p>';
+      [].forEach.call(document.querySelectorAll("#team [data-e]"), function (b) {
+        b.addEventListener("click", function () {
+          if (!confirm("Remove " + b.dataset.e + "? They won't be able to join this hotel. (If they already have access, ask BYLD to remove it.)")) return;
+          db.from("kc_member_invites").delete().eq("hotel_id", hotel.id).eq("email", b.dataset.e).then(loadTeam);
+        });
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
