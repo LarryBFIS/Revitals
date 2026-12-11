@@ -1,7 +1,32 @@
 {
   "cleanUrls": true,
-  "rewrites": [{ "source": "/what-we-do", "destination": "/index.html" }],
+  "rewrites": [
+    {
+      "source": "/what-we-do",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/revenue-drop",
+      "destination": "/free-revenue-report.html"
+    },
+    {
+      "source": "/direct-bookings",
+      "destination": "/free-revenue-report.html"
+    },
+    {
+      "source": "/list-your-hotel",
+      "destination": "/free-revenue-report.html"
+    }
+  ],
   "headers": [
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
   ]
 }
