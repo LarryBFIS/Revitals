@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<title>How ChatGPT ads work for your hotel · BYLD</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#04060b;--s1:#0a0f1a;--s2:#0e1320;--s3:#161c2c;--border:#1a2434;--bs:#26334b;
+  --cyan:#00f0b5;--blue:#4895ef;--ft:#a78bfa;--gold:#ffbe0b;--green:#06d6a0;--text:#c8d6e5;--muted:#7a8898;--white:#f0f4f8;
+  --mono:'IBM Plex Mono',monospace;--serif:'Fraunces',serif}
+html,body{width:1280px;height:720px;overflow:hidden;background:var(--bg)}
+body{font-family:'Sora',sans-serif;color:var(--text);font-weight:300;position:relative;
+  background-image:radial-gradient(circle at 85% 10%,rgba(167,139,250,.16),transparent 40%),radial-gradient(circle at 10% 90%,rgba(0,240,181,.10),transparent 42%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,240,181,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,181,.03) 1px,transparent 1px);background-size:48px 48px}
+.logo{position:absolute;top:26px;left:34px;height:22px;z-index:20}
+.tag{position:absolute;top:26px;right:34px;font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);z-index:20}
+.scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0}
+.cap{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-size:21px;color:var(--white);font-weight:500;z-index:20;padding:0 120px}
+.cap b{color:var(--cyan);font-weight:600}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--blue));z-index:30}
+.eyebrow{display:inline-block;padding:7px 14px;border-radius:30px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);background:rgba(0,240,181,.06);border:1px solid rgba(0,240,181,.3)}
+h1{font-size:64px;font-weight:800;line-height:1.05;color:var(--white);letter-spacing:-.03em}
+h2{font-size:40px;font-weight:700;color:var(--white);letter-spacing:-.02em}
+.it{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--ft)}
+
+/* chat */
+.chat{width:820px;height:520px;border-radius:20px;background:var(--s1);border:1px solid var(--bs);overflow:hidden;box-shadow:0 40px 100px -40px rgba(0,0,0,.8);position:relative}
+.chat-bar{height:46px;display:flex;align-items:center;gap:10px;padding:0 18px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.chat-bar i{width:10px;height:10px;border-radius:50%;background:var(--s3)}
+.chat-body{padding:24px 30px;display:flex;flex-direction:column;gap:16px}
+.u{align-self:flex-end;max-width:70%;padding:12px 18px;border-radius:18px 18px 4px 18px;background:var(--s3);color:var(--white);font-size:16px;font-weight:400;min-height:48px}
+.a{font-size:15px;line-height:1.65;color:#b6c3d2}
+.a p{margin-bottom:6px}
+.a b{color:var(--white);font-weight:500}
+.ad{border:1px solid rgba(0,240,181,.45);background:linear-gradient(135deg,rgba(0,240,181,.07),rgba(72,149,239,.07));border-radius:14px;padding:14px 18px;display:flex;gap:16px;align-items:center}
+.ad .ph{width:76px;height:60px;border-radius:10px;flex:none;background:linear-gradient(135deg,#1d3557,#457b9d 60%,#e9c46a)}
+.ad small{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.ad b{display:block;color:var(--white);font-size:16px;font-weight:600}
+.ad span{font-size:13.5px;color:#a3b1c2}
+.ad .go{margin-left:auto;padding:10px 16px;border-radius:30px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04060b;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.cursor{position:absolute;width:22px;height:22px;z-index:10;pointer-events:none}
+.ripple{position:absolute;width:40px;height:40px;border-radius:50%;border:2px solid var(--cyan);z-index:9}
+
+/* booking page */
+.book{width:820px;height:520px;border-radius:20px;background:#f7f3ec;color:#0a1628;overflow:hidden;position:absolute}
+.book-hero{height:190px;background:linear-gradient(135deg,#1d3557,#457b9d 60%,#e9c46a);display:flex;align-items:flex-end;padding:22px 30px;color:#fff}
+.book-hero b{font-size:30px;font-weight:700}
+.book-body{padding:24px 30px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.fld{border:1px solid #d9d2c3;border-radius:10px;padding:10px 14px;font-size:14px;background:#fff}
+.fld small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:1.2px;color:#6b7280;text-transform:uppercase}
+.bookbtn{grid-column:1/-1;padding:15px;border-radius:12px;text-align:center;background:#0a1628;color:#fff;font-weight:600;font-size:16px}
+.confirm{grid-column:1/-1;padding:14px;border-radius:12px;text-align:center;background:#dcfce7;color:#15803d;font-weight:600;font-size:16px;border:1px solid #86efac}
+.nocomm{position:absolute;top:24px;right:24px;padding:8px 14px;border-radius:30px;background:#0a1628;color:var(--cyan);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+
+/* offer */
+.eq{display:flex;align-items:center;gap:26px;margin-top:40px}
+.blk{width:270px;padding:30px 24px;border-radius:20px;background:var(--s2);border:1px solid var(--bs);text-align:center}
+.blk b{display:block;font-size:52px;font-weight:800;color:var(--white);letter-spacing:-.02em}
+.blk span{font-size:15px;color:#a3b1c2}
+.blk.res{border-color:rgba(0,240,181,.6);background:rgba(0,240,181,.07)}
+.blk.res b{color:var(--cyan)}
+.op{font-size:44px;color:var(--muted);font-weight:300}
+.fine{margin-top:30px;font-size:14px;color:var(--muted);text-align:center}
+
+/* list */
+.list{display:grid;gap:16px;margin-top:34px;width:820px}
+.li{display:flex;gap:18px;align-items:center;padding:18px 22px;border-radius:16px;background:var(--s1);border:1px solid var(--border);font-size:18px;color:#b6c3d2}
+.li i{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--mono);font-weight:600;color:#04060b;background:var(--cyan)}
+.li b{color:var(--white);font-weight:600}
+
+/* portal */
+.portal{width:900px;border-radius:20px;background:var(--s1);border:1px solid var(--bs);overflow:hidden}
+.p-head{display:flex;align-items:center;justify-content:space-between;padding:18px 26px;border-bottom:1px solid var(--border)}
+.p-head b{color:var(--white);font-size:18px;font-weight:600}
+.p-head small{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.chip{padding:6px 12px;border-radius:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(255,190,11,.4);background:rgba(255,190,11,.07)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr)}
+.kpi{padding:26px 22px;border-right:1px solid var(--border)}
+.kpi:last-child{border-right:0}
+.kpi small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.kpi b{display:block;font-size:34px;font-weight:700;color:var(--white);margin-top:8px;font-variant-numeric:tabular-nums}
+.kpi.hl b{color:var(--cyan)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;padding:20px 26px 24px;border-top:1px solid var(--border)}
+.bar{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--cyan),rgba(72,149,239,.5))}
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<img class="logo" src="../../brochure/assets/byld-logo.svg" alt="BYLD">
+<div class="tag">AskRank · ChatGPT ads</div>
+
+<!-- S1 title -->
+<section class="scene" id="s1"><div style="text-align:center">
+  <span class="eyebrow">For BYLD hotel owners</span>
+  <h1 style="margin-top:26px">How ChatGPT ads<br>work for <span class="it">your hotel.</span></h1>
+  <p style="margin-top:22px;font-size:20px;color:#a3b1c2">One minute. No jargon.</p>
+</div></section>
+
+<!-- S2 chat + S3 booking -->
+<section class="scene" id="s2">
+  <div class="chat" id="chat">
+    <div class="chat-bar"><i></i><i></i><i></i><span style="margin-left:8px">AI assistant · illustration</span></div>
+    <div class="chat-body">
+      <div class="u" id="q"></div>
+      <div class="a" id="ans">
+        <p id="a1">For a work trip in Houma, look for <b>free parking, fast Wi-Fi and a quiet room</b>.</p>
+        <p id="a2">Stay close to the business district to keep drives short, and book direct for the best rate.</p>
+      </div>
+      <div class="ad" id="ad">
+        <div class="ph"></div>
+        <div><small>Sponsored</small><b>Your Hotel, Houma</b><span>Direct rates · free parking · 10 min to downtown</span></div>
+        <div class="go" id="go">Book direct</div>
+      </div>
+    </div>
+    <svg class="cursor" id="cur" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#f0f4f8" stroke="#04060b" stroke-width="1.5"/></svg>
+    <div class="ripple" id="rip"></div>
+  </div>
+  <div class="book" id="book">
+    <div class="book-hero"><div><div style="font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.85">yourhotel.com</div><b>Your Hotel, Houma</b></div></div>
+    <div class="nocomm" id="nocomm">0% OTA commission</div>
+    <div class="book-body">
+      <div class="fld"><small>Check in</small>Tue, Jan 13</div>
+      <div class="fld"><small>Check out</small>Fri, Jan 16</div>
+      <div class="fld"><small>Room</small>King, work desk</div>
+      <div class="bookbtn" id="bookbtn">Book 3 nights</div>
+      <div class="confirm" id="confirm">✓ Booking confirmed, direct with your hotel</div>
+    </div>
+  </div>
+</section>
+
+<!-- S4 offer -->
+<section class="scene" id="s4"><div style="text-align:center">
+  <span class="eyebrow">December offer from OpenAI</span>
+  <h2 style="margin-top:20px">Spend $500 by Dec 31. <span class="it">Get $500 back in ads.</span></h2>
+  <div class="eq">
+    <div class="blk" id="b1"><b>$500</b><span>you spend before<br>December 31</span></div>
+    <div class="op" id="o1">+</div>
+    <div class="blk" id="b2"><b>$500</b><span>ad credit from OpenAI,<br>used in January</span></div>
+    <div class="op" id="o2">=</div>
+    <div class="blk res" id="b3"><b>~$1,000</b><span>of ChatGPT ads<br>for your hotel</span></div>
+  </div>
+  <p class="fine" id="f4">For new advertiser accounts. Each hotel gets its own account. OpenAI decides final eligibility.</p>
+</div></section>
+
+<!-- S5 what BYLD does -->
+<section class="scene" id="s5"><div>
+  <span class="eyebrow">What BYLD AskRank does</span>
+  <h2 style="margin-top:18px">You approve. <span class="it">We run it.</span></h2>
+  <div class="list">
+    <div class="li" id="l1"><i>1</i><div><b>Set up</b> your hotel's own ChatGPT ads account</div></div>
+    <div class="li" id="l2"><i>2</i><div><b>Write the ads</b> and pick the traveler questions to show up on</div></div>
+    <div class="li" id="l3"><i>3</i><div><b>Send clicks to your booking page</b>, not the OTAs</div></div>
+    <div class="li" id="l4"><i>4</i><div><b>Report every dollar</b> in your BYLD owner portal</div></div>
+  </div>
+</div></section>
+
+<!-- S6 portal -->
+<section class="scene" id="s6"><div>
+  <div class="portal">
+    <div class="p-head"><div><small>Owner portal · AskRank</small><br><b>ChatGPT ads · Your Hotel</b></div><span class="chip">Example figures</span></div>
+    <div class="kpis">
+      <div class="kpi"><small>Ad spend</small><b id="k1">$0</b></div>
+      <div class="kpi"><small>Clicks</small><b id="k2">0</b></div>
+      <div class="kpi"><small>Direct bookings</small><b id="k3">0</b></div>
+      <div class="kpi"><small>Room revenue</small><b id="k4">$0</b></div>
+      <div class="kpi hl"><small>Return on ad spend</small><b id="k5">0.0x</b></div>
+    </div>
+    <div class="bars" id="bars"></div>
+  </div>
+</div></section>
+
+<!-- S7 CTA -->
+<section class="scene" id="s7"><div style="text-align:center">
+  <span class="eyebrow">Next step</span>
+  <h1 style="margin-top:24px;font-size:56px">Pay by <span class="it">Dec 17.</span><br>Ads live by Dec 20.</h1>
+  <p style="margin-top:26px;font-size:20px;color:#a3b1c2">Use the payment link in our email, or ask your BYLD revenue manager.</p>
+</div></section>
+
+<div class="cap" id="cap"></div>
+<div class="prog" id="prog"></div>
+
+<script>
+var DUR = 60;
+var $ = function (id) { return document.getElementById(id); };
+var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+var ease = function (x) { x = clamp(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+var ramp = function (t, a, b) { return ease((t - a) / (b - a)); };
+// fade in at a, out at b (0.6s each)
+var win = function (t, a, b) { return Math.min(ramp(t, a, a + .6), 1 - ramp(t, b - .6, b)); };
+function show(el, o, dy) { el.style.opacity = o; el.style.transform = 'translateY(' + ((1 - o) * (dy || 18)) + 'px)'; }
+
+var SCENES = [['s1', 0, 5.2], ['s2', 5, 24.2], ['s4', 24, 35.2], ['s5', 35, 44.2], ['s6', 44, 53.2], ['s7', 53, 60.5]];
+var CAPS = [
+  [0, 5, ''],
+  [5, 12.5, 'A traveler asks ChatGPT about <b>your area</b>.'],
+  [12.5, 17, 'Your hotel appears as a <b>sponsored answer</b>, right under the reply.'],
+  [17, 24, 'One click takes them to <b>your own booking page</b>. No OTA commission.'],
+  [24, 35, 'Right now, OpenAI <b>matches your first $500</b> with $500 in ad credit.'],
+  [35, 44, 'BYLD sets it up, runs it and keeps it on budget.'],
+  [44, 53, 'You see <b>spend, bookings and return</b> in your owner portal.'],
+  [53, 61, '']
+];
+var Q = 'Where should I stay in Houma for a work trip next week?';
+var bars = [22, 35, 30, 48, 55, 42, 61, 70, 66, 82, 78, 95];
+$('bars').innerHTML = bars.map(function () { return '<div class="bar"></div>'; }).join('');
+
+function render(t) {
+  SCENES.forEach(function (s) { $(s[0]).style.opacity = win(t, s[1], s[2]); });
+  var c = CAPS.filter(function (x) { return t >= x[0] && t < x[1]; })[0];
+  $('cap').innerHTML = c ? c[2] : '';
+  $('cap').style.opacity = c ? win(t, c[0], c[1]) : 0;
+  $('prog').style.width = (100 * t / DUR) + '%';
+
+  // S2 chat
+  var n = Math.round(clamp((t - 6) / 2.6) * Q.length);
+  $('q').textContent = Q.slice(0, n) + (t > 6 && t < 8.8 && Math.floor(t * 3) % 2 ? '|' : '');
+  show($('a1'), ramp(t, 9.2, 9.9)); show($('a2'), ramp(t, 10.2, 10.9));
+  show($('ad'), ramp(t, 12.5, 13.3), 30);
+  $('ad').style.boxShadow = '0 0 ' + (40 * ramp(t, 13, 14) * (1 - ramp(t, 15, 17))) + 'px rgba(0,240,181,.5)';
+  // cursor moves to button, clicks at 17
+  var k = ease((t - 14.8) / 1.8);
+  var cx = 420 + (722 - 420) * k, cy = 430 + (252 - 430) * k;
+  $('cur').style.opacity = clamp((t - 14.5) / .4) * (1 - clamp((t - 17.6) / .3));
+  $('cur').style.left = cx + 'px'; $('cur').style.top = cy + 'px';
+  var r = clamp((t - 17) / .5);
+  $('rip').style.opacity = t > 17 ? 1 - r : 0;
+  $('rip').style.left = (722 - 20 * (1 + r) + 4) + 'px'; $('rip').style.top = (252 - 20 * (1 + r) + 4) + 'px';
+  $('rip').style.transform = 'scale(' + (1 + r) + ')';
+  $('go').style.transform = 'scale(' + (1 - .08 * Math.sin(Math.PI * clamp((t - 16.9) / .3))) + ')';
+  // swap to booking page
+  var b = ramp(t, 17.6, 18.4);
+  $('chat').style.opacity = 1 - b; $('chat').style.transform = 'scale(' + (1 - .05 * b) + ')';
+  $('book').style.opacity = b; $('book').style.transform = 'scale(' + (.95 + .05 * b) + ')';
+  show($('nocomm'), ramp(t, 19, 19.6));
+  $('bookbtn').style.display = t < 21 ? 'block' : 'none';
+  $('confirm').style.display = t >= 21 ? 'block' : 'none';
+  show($('confirm'), ramp(t, 21, 21.5));
+
+  // S4 offer
+  show($('b1'), ramp(t, 25.5, 26.3)); show($('o1'), ramp(t, 26.8, 27.3));
+  show($('b2'), ramp(t, 27.5, 28.3)); show($('o2'), ramp(t, 29, 29.5));
+  show($('b3'), ramp(t, 29.8, 30.8)); show($('f4'), ramp(t, 31.5, 32.2));
+  $('b3').style.boxShadow = '0 0 ' + (50 * ramp(t, 30.5, 31.5)) + 'px -10px rgba(0,240,181,.7)';
+
+  // S5 list
+  ['l1', 'l2', 'l3', 'l4'].forEach(function (id, i) { show($(id), ramp(t, 36.3 + i * 1.3, 37 + i * 1.3)); });
+
+  // S6 portal (illustrative numbers)
+  var p = ramp(t, 45.2, 49.5);
+  $('k1').textContent = '$' + Math.round(1000 * p).toLocaleString();
+  $('k2').textContent = Math.round(310 * p);
+  $('k3').textContent = Math.round(8 * p);
+  $('k4').textContent = '$' + Math.round(2800 * p).toLocaleString();
+  $('k5').textContent = (2.8 * p).toFixed(1) + 'x';
+  [].forEach.call(document.querySelectorAll('.bar'), function (el, i) {
+    el.style.height = (bars[i] * ramp(t, 45.2 + i * .25, 46.2 + i * .25)) + '%';
+  });
+}
+window.render = render;
+render(new URLSearchParams(location.search).has('t') ? +new URLSearchParams(location.search).get('t') : 0);
+</script>
+</body></html>
