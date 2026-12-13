@@ -14,6 +14,8 @@ Running record for client updates and future videos. Add a dated entry each time
 | 2026-12-13 | Campaign published. Daily budget $26.50 (to reach $500 by Dec 31). Confirmation email to MDM drafted, replying to Asif's call request | `creative/ad-preview-2026-12-13.png` |
 | 2026-12-13 | All details submitted; ad in OpenAI review | Larry |
 | 2026-12-13 | Second campaign "Hotel Indigo Frisco - Reach" (objective Clicks) published with event ad "Going to a Ford Center or The Star…". Both campaigns at $26.50/day (~$53/day combined) until one is switched off. Ad account in URL: adacct_6b1ee861… (first campaign set up under adacct_6b1ee302…, to verify) | `screenshots/2026-12-13_06…09` |
+| 2026-12-13 | Promotion confirmed on ad account "BYLD Marketing Services" (adacct_6b1ee861…): spend $500 by **Dec 27, 6:51 PM UTC** for $500 credit | `screenshots/2026-12-13_10` |
+| 2026-12-13 | Event ad "Going to a Ford Center or The Star…" status: Serving · In Review. No impressions yet | `screenshots/2026-12-13_11` |
 
 ## Current ad
 - Title: Near The Star / Ford Center
@@ -25,7 +27,7 @@ Running record for client updates and future videos. Add a dated entry each time
 - [ ] Creative enhancement Off on both campaigns
 - [ ] Replace context hints with the Star/Ford Center version on both campaigns
 - [ ] Confirm both campaigns are in the same ad account, and which shows the $500 credit
-- [x] Budget: $26.50/day from Dec 13 (recheck Dec 20: (500 - spent) / days left)
+- [x] Budget: $26.50/day from Dec 13. Deadline is Dec 27 (not Dec 31): recheck Dec 20, set (500 - spent) / days left to Dec 27
 - [ ] Add UTM tags to destination URL
 - [ ] Hotel Indigo logo in the logo slot (needs brand OK)
 - [ ] GM confirms facts (free parking, pets, walk to The Star)
