@@ -17,6 +17,7 @@ Running record for client updates and future videos. Add a dated entry each time
 | 2026-12-13 | Promotion confirmed on ad account "BYLD Marketing Services" (adacct_6b1ee861…): spend $500 by **Dec 27, 6:51 PM UTC** for $500 credit | `screenshots/2026-12-13_10` |
 | 2026-12-13 | Event ad "Going to a Ford Center or The Star…" status: Serving · In Review. No impressions yet | `screenshots/2026-12-13_11` |
 | 2026-12-13 | Confirmed one login (larry@) holds two ad accounts: "Hotel Indigo Frisco" (adacct_6b1ee302…, ad "Near The Star / Ford Center" switched off, Not serving) and "BYLD Marketing Services" (adacct_6b1ee861…, Frisco event ad Serving, $500 promotion applied). Only one ad running | `screenshots/2026-12-13_12` |
+| 2026-12-13 | Go-live email drafted as a new thread ("Hotel Indigo Frisco is now advertising inside ChatGPT 🚀"); results updates go as replies in this thread | `creative/final-ad-card.png`, `templates/go-live-email.html` |
 
 ## Current ad
 - Title: Near The Star / Ford Center
