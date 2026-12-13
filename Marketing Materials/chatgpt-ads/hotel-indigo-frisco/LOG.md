@@ -12,13 +12,15 @@ Running record for client updates and future videos. Add a dated entry each time
 | 2026-12-13 | Campaign settings reviewed: objective Clicks, autobid, destination IHG.com hotel page | `screenshots/2026-12-13_03…04` |
 | 2026-12-13 | Billing done. Final plan reviewed before publish: subtext updated to "Free parking and a short walk to The Star.", context hints added | `screenshots/2026-12-13_05` |
 
+| 2026-12-13 | Campaign published. Daily budget $26.50 (to reach $500 by Dec 31). Confirmation email to MDM drafted, replying to Asif's call request | `creative/ad-preview-2026-12-13.png` |
+
 ## Current ad
 - Title: Near The Star / Ford Center
 - Subtext: Free parking and a short walk to The Star.
 - Image: `creative/hotel-exterior.webp`
 
 ## Still to do
-- [ ] Budget: campaign total $500 ending Dec 31 (not the suggested $100/day)
+- [x] Budget: $26.50/day from Dec 13 (recheck Dec 20: (500 - spent) / days left)
 - [ ] Add UTM tags to destination URL
 - [ ] Hotel Indigo logo in the logo slot (needs brand OK)
 - [ ] GM confirms facts (free parking, pets, walk to The Star)
