@@ -10,10 +10,11 @@ Running record for client updates and future videos. Add a dated entry each time
 | 2026-12-11 | Client paid $500 launch budget via Stripe link (Stripe fee $14.80, absorbed by BYLD) | Stripe payment `pi_3UlamWHfQFZp9Soa14wPhtzO` |
 | 2026-12-13 | Ads Manager account started. First ad drafted, advertiser name corrected from "IHG Hotels & Resorts" to "Hotel Indigo Frisco" | `screenshots/2026-12-13_01…02` |
 | 2026-12-13 | Campaign settings reviewed: objective Clicks, autobid, destination IHG.com hotel page | `screenshots/2026-12-13_03…04` |
+| 2026-12-13 | Billing done. Final plan reviewed before publish: subtext updated to "Free parking and a short walk to The Star.", context hints added | `screenshots/2026-12-13_05` |
 
 ## Current ad
 - Title: Near The Star / Ford Center
-- Subtext: (replace generic copy) Free parking and a short walk to The Star.
+- Subtext: Free parking and a short walk to The Star.
 - Image: `creative/hotel-exterior.webp`
 
 ## Still to do
