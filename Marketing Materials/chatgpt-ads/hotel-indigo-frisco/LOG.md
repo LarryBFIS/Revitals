@@ -16,6 +16,7 @@ Running record for client updates and future videos. Add a dated entry each time
 | 2026-12-13 | Second campaign "Hotel Indigo Frisco - Reach" (objective Clicks) published with event ad "Going to a Ford Center or The Star…". Both campaigns at $26.50/day (~$53/day combined) until one is switched off. Ad account in URL: adacct_6b1ee861… (first campaign set up under adacct_6b1ee302…, to verify) | `screenshots/2026-12-13_06…09` |
 | 2026-12-13 | Promotion confirmed on ad account "BYLD Marketing Services" (adacct_6b1ee861…): spend $500 by **Dec 27, 6:51 PM UTC** for $500 credit | `screenshots/2026-12-13_10` |
 | 2026-12-13 | Event ad "Going to a Ford Center or The Star…" status: Serving · In Review. No impressions yet | `screenshots/2026-12-13_11` |
+| 2026-12-13 | Confirmed one login (larry@) holds two ad accounts: "Hotel Indigo Frisco" (adacct_6b1ee302…, ad "Near The Star / Ford Center" switched off, Not serving) and "BYLD Marketing Services" (adacct_6b1ee861…, Frisco event ad Serving, $500 promotion applied). Only one ad running | `screenshots/2026-12-13_12` |
 
 ## Current ad
 - Title: Near The Star / Ford Center
@@ -26,7 +27,8 @@ Running record for client updates and future videos. Add a dated entry each time
 - [ ] Lower campaign 2 budget to $25/day; switch off the weaker ad by Dec 20 at the latest
 - [ ] Creative enhancement Off on both campaigns
 - [ ] Replace context hints with the Star/Ford Center version on both campaigns
-- [ ] Confirm both campaigns are in the same ad account, and which shows the $500 credit
+- [x] Two accounts found; promotion is on "BYLD Marketing Services". Other ad switched off
+- [ ] Rename accounts so the running one is named for the hotel
 - [x] Budget: $26.50/day from Dec 13. Deadline is Dec 27 (not Dec 31): recheck Dec 20, set (500 - spent) / days left to Dec 27
 - [ ] Add UTM tags to destination URL
 - [ ] Hotel Indigo logo in the logo slot (needs brand OK)
