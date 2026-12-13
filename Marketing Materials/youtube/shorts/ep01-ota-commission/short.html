@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EP01 · The $150 room that pays you $123</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Fraunces:ital,wght@1,600&family=IBM+Plex+Mono:wght@500&display=block" rel="stylesheet">
+<style>
+  :root{--bg:#04060b;--s1:#0a0f1a;--s2:#0e1320;--border:#26334b;--text:#c8d6e5;--white:#f4f8fc;
+        --cyan:#00f0b5;--coral:#ff5a4a;--gold:#ffbe0b;--sky:#5cc0ff;--muted:#7d8ba3}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+  body{font-family:'Sora','Inter',sans-serif;color:var(--white);position:relative}
+  .glow{position:absolute;inset:0;background:
+     radial-gradient(900px 700px at 80% 10%,rgba(0,240,181,.10),transparent 60%),
+     radial-gradient(900px 800px at 10% 95%,rgba(92,192,255,.10),transparent 60%)}
+  .scene{position:absolute;inset:0;padding:0 96px;display:flex;flex-direction:column;justify-content:center;opacity:0}
+  .kicker{font-family:'IBM Plex Mono',monospace;font-size:34px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:36px}
+  h1{font-size:104px;line-height:1.06;font-weight:800;letter-spacing:-.02em}
+  h2{font-size:84px;line-height:1.1;font-weight:700;letter-spacing:-.015em}
+  em{font-family:'Fraunces',serif;font-style:italic;font-weight:600;color:var(--cyan)}
+  .coral{color:var(--coral)} .cyan{color:var(--cyan)} .muted{color:var(--muted)}
+  .huge{font-size:200px;font-weight:800;letter-spacing:-.04em;line-height:1}
+  .card{background:var(--s1);border:2px solid var(--border);border-radius:36px;padding:64px 60px}
+  .row{display:flex;white-space:nowrap;gap:24px;justify-content:space-between;align-items:baseline;font-size:48px;padding:26px 0;border-bottom:2px dashed var(--border)}
+  .row:last-child{border-bottom:0}
+  .row .v{font-family:'IBM Plex Mono',monospace;font-weight:500}
+  .row.total{font-size:72px;font-weight:800}
+  .list{display:flex;flex-direction:column;gap:40px;margin-top:56px}
+  .item{display:flex;gap:36px;align-items:flex-start;background:var(--s1);border:2px solid var(--border);border-radius:30px;padding:44px 44px}
+  .num{flex:none;width:84px;height:84px;border-radius:24px;background:rgba(0,240,181,.12);color:var(--cyan);display:grid;place-items:center;font-size:44px;font-weight:800}
+  .item h3{font-size:50px;font-weight:700;line-height:1.15}
+  .item p{font-size:36px;color:var(--text);margin-top:12px;line-height:1.35}
+  .fine{font-family:'IBM Plex Mono',monospace;font-size:28px;color:var(--muted);line-height:1.5}
+  .progress{position:absolute;left:0;bottom:0;height:10px;background:var(--cyan)}
+  .brand{position:absolute;top:96px;left:96px;height:52px;opacity:.85}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<img class="brand" src="byld-logo.svg" alt="BYLD">
+
+<!-- S1 hook -->
+<section class="scene" id="s1">
+  <div class="kicker">Hotel revenue · 40 seconds</div>
+  <h1>A guest books your <span class="cyan">$150</span> room on an online travel agency.</h1>
+</section>
+
+<!-- S2 punch -->
+<section class="scene" id="s2">
+  <h1>You don't get <span class="coral">$150.</span></h1>
+  <h2 style="margin-top:48px" class="muted">Not even close.</h2>
+</section>
+
+<!-- S3 receipt -->
+<section class="scene" id="s3">
+  <div class="kicker">What actually lands in your bank</div>
+  <div class="card">
+    <div class="row" id="r1"><span>Room rate</span><span class="v">$150.00</span></div>
+    <div class="row" id="r2"><span>OTA fee <span class="muted">(18%)</span></span><span class="v coral">−$27.00</span></div>
+    <div class="row total" id="r3"><span>You keep</span><span class="v cyan" id="keep">$150.00</span></div>
+  </div>
+</section>
+
+<!-- S4 scale -->
+<section class="scene" id="s4">
+  <h2>Now do that <span class="cyan">2,000</span> times a year.</h2>
+  <div class="huge coral" id="big" style="margin-top:80px">$0</div>
+  <h2 style="margin-top:40px">paid in <em>commission.</em></h2>
+</section>
+
+<!-- S5 direct -->
+<section class="scene" id="s5">
+  <div class="kicker">Same guest. Booked direct.</div>
+  <div class="card">
+    <div class="row"><span>Room rate</span><span class="v">$150.00</span></div>
+    <div class="row"><span>Card fee <span class="muted">(~3%)</span></span><span class="v coral">−$4.50</span></div>
+    <div class="row total"><span>You keep</span><span class="v cyan">$145.50</span></div>
+  </div>
+  <h2 style="margin-top:80px" id="diff">That's <span class="cyan">$22.50 more</span> per night.</h2>
+</section>
+
+<!-- S6 how -->
+<section class="scene" id="s6">
+  <div class="kicker">3 ways to win them back</div>
+  <h2>Without breaking <em>rate parity.</em></h2>
+  <div class="list">
+    <div class="item" id="i1"><div class="num">1</div><div><h3>A member-only rate</h3><p>Free sign-up on your own website unlocks a small discount.</p></div></div>
+    <div class="item" id="i2"><div class="num">2</div><div><h3>Perks OTAs can't offer</h3><p>Late checkout, free parking, an upgrade if it's open.</p></div></div>
+    <div class="item" id="i3"><div class="num">3</div><div><h3>Own your Google listing</h3><p>Make sure "Book direct" shows up next to the OTAs.</p></div></div>
+  </div>
+</section>
+
+<!-- S7 end -->
+<section class="scene" id="s7">
+  <h1>One hotel revenue lesson, <em>every week.</em></h1>
+  <h2 style="margin-top:56px" class="muted">Follow so you don't miss the next one.</h2>
+  <p class="fine" style="margin-top:120px">Example figures. OTA commissions commonly run 15–25% depending on contract and visibility programs.</p>
+</section>
+
+<div class="progress" id="bar"></div>
+
+<script>
+  const DUR = 40;
+  // [id, start, end] in seconds; each scene fades in/out over 0.35s
+  const SCENES = [["s1",0,4],["s2",4,7.5],["s3",7.5,15],["s4",15,21.5],["s5",21.5,28.5],["s6",28.5,36],["s7",36,40]];
+  const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+  const ease=x=>1-Math.pow(1-clamp(x),3);
+  const ramp=(t,a,b)=>ease((t-a)/(b-a));
+  const $=id=>document.getElementById(id);
+  const money=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+  function show(el,t,a,dy=40){const p=ramp(t,a,a+0.5);el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`;}
+
+  window.render = function(t){
+    for(const [id,a,b] of SCENES){
+      const el=$(id), fi=ramp(t,a,a+0.35), fo=b>=DUR?1:1-ramp(t,b-0.35,b);
+      const o=Math.min(fi,fo); el.style.opacity=o;
+      el.style.transform=`translateY(${(1-fi)*30}px) scale(${1+(1-fi)*0.02})`;
+      el.style.visibility=o>0?"visible":"hidden";
+    }
+    // S3 receipt lines
+    show($("r1"),t,8.0); show($("r2"),t,9.6); show($("r3"),t,11.2);
+    $("keep").textContent=money(150-27*ramp(t,11.6,13.2));
+    // S4 counter
+    $("big").textContent="$"+Math.round(54000*ramp(t,16.4,19.4)).toLocaleString("en-US");
+    // S5 diff
+    show($("diff"),t,24.8);
+    // S6 items
+    show($("i1"),t,30.0); show($("i2"),t,31.8); show($("i3"),t,33.6);
+    $("bar").style.width=(100*clamp(t/DUR))+"%";
+  };
+  window.DUR=DUR;
+  render(0);
+</script>
+</body>
+</html>
