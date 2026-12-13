@@ -1,0 +1,21 @@
+ChatGPT ads · "We're live" WhatsApp message
+Send right after the go-live email. Attach the ad card screenshot as the image. *text* = bold in WhatsApp.
+Replace {{...}}; delete the brand line for independents.
+
+Hi {{FIRST_NAMES}} 👋
+
+Great news: *{{HOTEL_NAME}} is now live on ChatGPT ads* 🚀
+
+When travelers ask ChatGPT {{TRAVELER_QUESTION_EXAMPLE}}, your hotel now shows up right under the answer (ad attached 👆).
+
+✅ Approved by OpenAI and serving
+🎯 Shown in chats about {{DEMAND_DRIVERS}}
+🔗 Clicks go straight to {{BOOKING_SITE}}: direct bookings, no OTA commission
+🎁 $500 bonus credit confirmed by OpenAI, keeping the ad running into {{NEXT_MONTH}} at no extra cost
+
+📊 First results coming {{FIRST_RESULTS_DATES}}.
+
+Full details are in my email. {{GM_FIRST_NAME}}, please take a quick look at the one item for you there 🙏
+
+Happy to jump on a quick call anytime.
+Larry
