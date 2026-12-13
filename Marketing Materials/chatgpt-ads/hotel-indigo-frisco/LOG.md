@@ -11,7 +11,6 @@ Running record for client updates and future videos. Add a dated entry each time
 | 2026-12-13 | Ads Manager account started. First ad drafted, advertiser name corrected from "IHG Hotels & Resorts" to "Hotel Indigo Frisco" | `screenshots/2026-12-13_01…02` |
 | 2026-12-13 | Campaign settings reviewed: objective Clicks, autobid, destination IHG.com hotel page | `screenshots/2026-12-13_03…04` |
 | 2026-12-13 | Billing done. Final plan reviewed before publish: subtext updated to "Free parking and a short walk to The Star.", context hints added | `screenshots/2026-12-13_05` |
-
 | 2026-12-13 | Campaign published. Daily budget $26.50 (to reach $500 by Dec 31). Confirmation email to MDM drafted, replying to Asif's call request | `creative/ad-preview-2026-12-13.png` |
 
 ## Current ad
